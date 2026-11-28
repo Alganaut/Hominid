@@ -46,7 +46,7 @@ public class Vampire extends Monster {
                 .add(Attributes.MAX_HEALTH, 30.0)
                 .add(Attributes.FOLLOW_RANGE, 100.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.25)
-                .add(Attributes.ATTACK_DAMAGE, 12.0);
+                .add(Attributes.ATTACK_DAMAGE, 9.0);
     }
 
     @Override
