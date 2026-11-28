@@ -22,6 +22,7 @@ public class HominidBiomeModifiers {
     public static final ResourceKey<BiomeModifier> SPAWN_FOSSILIZED = registerKey("spawn_fossilized");
     public static final ResourceKey<BiomeModifier> SPAWN_VAMPIRE = registerKey("spawn_vampire");
 
+    // todo [generated, unverified] runs at datagen time only, so the config enabled toggles never change spawns in a real game. gate spawning at runtime instead
     public static void bootstrap(BootstrapContext<BiomeModifier> context) {
         var biomes = context.lookup(Registries.BIOME);
         if (Config.MELLIFIED.get()) {

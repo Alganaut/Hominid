@@ -43,6 +43,7 @@ public class Fossilized extends Monster {
     public final AnimationState idleAnimationState = new AnimationState();
     public final AnimationState throwAnimationState = new AnimationState();
     public AttackState attackState = AttackState.IDLE;
+    // todo [generated, unverified] not saved, so after a reload the same fossilized can be brushed for another smithing template
     private static final EntityDataAccessor<Boolean> HAS_BEEN_BRUSHED = SynchedEntityData.defineId(Fossilized.class, EntityDataSerializers.BOOLEAN);
 
     public Fossilized(Level level) {

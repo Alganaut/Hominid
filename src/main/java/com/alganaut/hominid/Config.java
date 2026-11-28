@@ -11,9 +11,11 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 public class Config {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
+    // todo [generated, unverified] built before the values below are defined, so none of them get a spec and get() throws "Cannot get config value before spec is built". crashes the server on the first bellman summon. build after the static block
     static final ModConfigSpec SPEC = BUILDER.build();
     private static EntityType<?>[] bellmanSummons;
 
+    // todo [generated, unverified] the supplier defines a new value every time it is called, so getBellmanSummons() reads a value no spec knows about. define it once and keep the ConfigValue
     private static final Supplier<ModConfigSpec.ConfigValue<List<? extends String>>> BELLMAN_SUMMONS = () -> BUILDER
             .comment("Entities the bellman can summon.")
             .defineListAllowEmpty("summons", Bellman.SUPPORTED_SUMMONS, Config::validateSummon);

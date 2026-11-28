@@ -61,6 +61,7 @@ public class Juggernaut extends Monster {
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, AbstractVillager.class, true));
     }
+    // todo [generated, unverified] returns true but nothing burns the juggernaut, there's no aiStep override like the other mobs
     protected boolean isSunSensitive() {
         return true;
     }
@@ -96,6 +97,7 @@ public class Juggernaut extends Monster {
     @Override
     public boolean hurt(DamageSource source, float amount) {
         if (source.is(DamageTypes.ARROW) || source.is(DamageTypes.MOB_PROJECTILE)) {
+            // todo [generated, unverified] juggernaut_deflect.ogg ships but isn't in sounds.json or HominidSounds. play it here
             return false;
         }
         return super.hurt(source, amount);

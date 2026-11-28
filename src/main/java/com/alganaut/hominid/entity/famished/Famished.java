@@ -58,6 +58,7 @@ public class Famished extends Monster {
         goalSelector.addGoal(8, new RandomLookAroundGoal(this));
         targetSelector.addGoal(1, new HurtByTargetGoal(this));
         goalSelector.addGoal(4, new AttackTurtleEggGoal(this, 1.0, 3, 1.14));
+        // todo [generated, unverified] targets tamed pets, owned horses and skeleton horses because PreySelection's filter never applies here
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Animal.class, true));
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, AbstractVillager.class, true));

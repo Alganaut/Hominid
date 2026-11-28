@@ -49,6 +49,7 @@ class SummonUndeadGoal extends Goal {
             return;
         }
 
+        // todo [generated, unverified] spawns on the block corner (no +0.5) with no free-space check, so summons can end up inside walls
         BlockPos summonPos = bellman.blockPosition().offset(
                 random.nextInt(5) - 2,
                 0,

@@ -54,6 +54,7 @@ public class ModPackFinder implements RepositorySource {
         Optional<ModFileInfo> modFileInfo = ModList.get().getModContainerById("hominid").map(m -> (ModFileInfo) m.getModInfo().getOwningFile());
         if (modFileInfo.isPresent()) {
             ModFile modFile = modFileInfo.get().getFile();
+            // todo [generated, unverified] resourcepacks/builtin_hominid doesn't exist, so this pack never loads. remove ModPackFinder or point it at hominid_retextures
             return modFile.findResource("resourcepacks/builtin_hominid");
         }
 

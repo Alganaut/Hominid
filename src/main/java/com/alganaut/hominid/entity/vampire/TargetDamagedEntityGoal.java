@@ -19,6 +19,8 @@ class TargetDamagedEntityGoal extends Goal {
         this.setFlags(EnumSet.of(Flag.TARGET));
     }
 
+    // todo [generated, unverified] targets any hurt entity within 30 blocks, through walls, including creative players and other vampires
+    // todo [generated, unverified] no canContinueToUse, so the goal stops right after setting the target and the 0.3 speed resets
     @Override
     public boolean canUse() {
         if (mob.getTarget() != null && mob.getTarget().isAlive()) {

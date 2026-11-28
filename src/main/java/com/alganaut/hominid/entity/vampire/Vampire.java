@@ -73,6 +73,7 @@ public class Vampire extends Monster {
         targetSelector.addGoal(1, new HurtByTargetGoal(this));
         goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.2, false));
         targetSelector.addGoal(2, new TargetDamagedEntityGoal(this));
+        // todo [generated, unverified] BurnInSunGoal and FollowPlayerGoal belong in goalSelector. in targetSelector their MOVE flag doesn't block stroll or avoid, so they fight over pathing
         targetSelector.addGoal(2, new BurnInSunGoal(this));
         targetSelector.addGoal(2, new FollowPlayerGoal(this) {
             @Override

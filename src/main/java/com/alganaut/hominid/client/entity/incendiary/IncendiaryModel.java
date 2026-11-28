@@ -54,6 +54,7 @@ public class IncendiaryModel<T extends Incendiary> extends HierarchicalModel<T> 
     public void setupAnim(Incendiary entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         root().getAllParts().forEach(ModelPart::resetPose);
         ModelHeadRotation.apply(head, netHeadYaw, headPitch);
+        // todo [generated, unverified] walk and idle are bound to attackAnimationState here, so enraged has no attack animation once the state is synced
         if (entity.state == Incendiary.IncendiaryState.ENRAGED) {
             animateWalk(IncendiaryAnimations.ANIM_INCENDIARY_AGGRO_WALK, limbSwing, limbSwingAmount, 2f, 54);
             animate(entity.attackAnimationState, IncendiaryAnimations.ANIM_INCENDIARY_WALK, ageInTicks, 2f);

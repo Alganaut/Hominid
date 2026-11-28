@@ -29,6 +29,7 @@ class AttackAnimalGoal extends MeleeAttackGoal {
         this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
     }
 
+    // todo [generated, unverified] picks prey but never calls setTarget, so tick() attacks whatever the target selector chose. with nothing targeted the goal still runs, does nothing and blocks wandering
     @Override
     public boolean canUse() {
         LivingEntity nearest = PreySelection.findNearest(mob);

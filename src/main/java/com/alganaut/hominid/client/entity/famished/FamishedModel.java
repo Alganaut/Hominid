@@ -50,6 +50,7 @@ public class FamishedModel<T extends Famished> extends HierarchicalModel<T> {
     public void setupAnim(Famished entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         root().getAllParts().forEach(ModelPart::resetPose);
         ModelHeadRotation.apply(head, netHeadYaw, headPitch);
+        // todo [generated, unverified] exact speed compare breaks under slowness or other speed modifiers, and getTarget() is always null on the client
         if (entity.getAttributeValue(Attributes.MOVEMENT_SPEED) == 0.27 || (entity.isAggressive() && entity.getTarget() instanceof Animal)) {
             animateWalk(FamishedAnimations.ANIM_FAMISHED_AGGRO_WALK, limbSwing, limbSwingAmount, 2f, 54);
             animate(entity.idleAnimationState,FamishedAnimations.ANIM_FAMISHED_AGGRO_IDLE,ageInTicks, 1f);

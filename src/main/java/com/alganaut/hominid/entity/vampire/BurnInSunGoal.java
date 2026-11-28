@@ -14,6 +14,7 @@ class BurnInSunGoal extends Goal {
         this.entity = entity;
     }
 
+    // todo [generated, unverified] ignores rain, unlike vanilla isSunBurnTick, so vampires die in daytime rain. the discard also skips drops, xp and the death event. check if intended
     @Override
     public boolean canUse() {
         return entity.level().isDay() && isInDirectSunlight();

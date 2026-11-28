@@ -39,6 +39,7 @@ public class Incendiary extends Monster {
     public static final MobCategory CATEGORY = MobCategory.MONSTER;
     private static final EntityDataAccessor<Boolean> IGNITING =
             SynchedEntityData.defineId(Incendiary.class, EntityDataSerializers.BOOLEAN);
+    // todo [generated, unverified] filled but never read, and it grows for the mob's lifetime
     public final Set<UUID> ignitedCreepers = new HashSet<>();
     private static final byte ATTACK_ANIMATION_EVENT = 100;
     public final AnimationState idleAnimationState = new AnimationState();
@@ -206,6 +207,7 @@ public class Incendiary extends Monster {
         entityData.set(IGNITING, false);
     }
 
+    // todo [generated, unverified] also runs on the client, which sets fire and ignites creepers client-side
     private void igniteNearbyMobs() {
         if (!isOnFire() || !isAggressive()) {
             return;

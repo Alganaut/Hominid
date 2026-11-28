@@ -41,6 +41,7 @@ public class Bellman extends Monster {
             "quark:forgotten"
     );
 
+    // todo [generated, unverified] not saved, so it is 0 after a reload and the bellman summons right away
     int summonCooldown;
 
     public Bellman(Level level) {
