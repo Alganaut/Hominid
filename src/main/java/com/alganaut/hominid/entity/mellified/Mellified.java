@@ -10,6 +10,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AnimationState;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -25,8 +26,10 @@ import net.minecraft.world.level.LevelReader;
 
 public class Mellified extends Monster {
     public static final MobCategory CATEGORY = MobCategory.MONSTER;
-    private final IdleAnimationController idleAnimationController = new IdleAnimationController(250);
+    private static final byte ATTACK_ANIMATION_EVENT = 100;
+    public final AnimationState attackAnimationState = new AnimationState();
     public final AnimationState idleAnimationState = new AnimationState();
+    private final IdleAnimationController idleAnimationController = new IdleAnimationController(250);
 
 
 
@@ -65,16 +68,15 @@ public class Mellified extends Monster {
     }
     @Override
     protected void registerGoals() {
-        this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(4, new AttackTurtleEggGoal(this, 1.0, 3));
-        this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.2, false));
-        this.goalSelector.addGoal(5, new MoveTowardsRestrictionGoal(this, 1.0));
-        this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 1.0, 0.0F));
-        this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0F));
-        this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
-        this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, AbstractVillager.class, true));
+        goalSelector.addGoal(4, new AttackTurtleEggGoal(this, 1.0, 3, 1.14));
+        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.2, false));
+        goalSelector.addGoal(5, new MoveTowardsRestrictionGoal(this, 1.0));
+        goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 1.0, 0.0F));
+        goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0F));
+        goalSelector.addGoal(8, new RandomLookAroundGoal(this));
+        targetSelector.addGoal(1, new HurtByTargetGoal(this));
+        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, AbstractVillager.class, true));
     }
 
     @Override
@@ -83,6 +85,24 @@ public class Mellified extends Monster {
             this.idleAnimationController.tick(this, this.idleAnimationState);
         }
         super.tick();
+    }
+
+    @Override
+    public void handleEntityEvent(byte state) {
+        if (state == ATTACK_ANIMATION_EVENT) {
+            attackAnimationState.stop();
+            attackAnimationState.startIfStopped(tickCount);
+        } else {
+            super.handleEntityEvent(state);
+        }
+    }
+
+    @Override
+    public boolean doHurtTarget(Entity entity) {
+        if(!level().isClientSide){
+            level().broadcastEntityEvent(this, ATTACK_ANIMATION_EVENT);
+        }
+        return super.doHurtTarget(entity);
     }
 
     @Override

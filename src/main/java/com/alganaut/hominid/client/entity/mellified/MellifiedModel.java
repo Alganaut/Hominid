@@ -1,6 +1,7 @@
 package com.alganaut.hominid.client.entity.mellified;
 
 import com.alganaut.hominid.client.entity.ModelHeadRotation;
+import com.alganaut.hominid.client.entity.juggernaut.JuggernautAnimations;
 import com.alganaut.hominid.entity.mellified.Mellified;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -62,6 +63,7 @@ public class MellifiedModel<T extends Mellified> extends HierarchicalModel<T> {
 
         animateWalk(MellifiedAnimations.ANIM_MELLIFIED_WALK, limbSwing, limbSwingAmount, 4f, 54);
         animate(entity.idleAnimationState,MellifiedAnimations.ANIM_MELLIFIED_IDLE,ageInTicks, 1f);
+        this.animate(entity.attackAnimationState, MellifiedAnimations.ANIM_MELLIFIED_ATTACK,ageInTicks, 1f);
 
     }
 
