@@ -38,7 +38,6 @@ public class HominidCreativeModeTab {
                             //output.accept(HominidItems.FOSSILIZED_SPAWN_EGG);
 
                             output.accept(Items.ROTTEN_FLESH);
-                            output.accept(Items.BONE);
                             //output.accept(HominidItems.FAMISHED_STOMACH);
 
                             //output.accept(HominidBlocks.FOSSILIZED_STONE);
