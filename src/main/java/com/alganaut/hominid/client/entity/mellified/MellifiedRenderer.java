@@ -15,12 +15,12 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 
-public class MellifiedRenderer  extends MobRenderer<Mellified, MellifiedModel<Mellified>> {
+public class MellifiedRenderer extends MobRenderer<Mellified, MellifiedModel<Mellified>> {
     private static final ResourceLocation LOCATION = ResourceLocation.fromNamespaceAndPath(Hominid.MODID, "textures/entity/mellified/mellified.png");
     private static final ResourceLocation HONEY = ResourceLocation.fromNamespaceAndPath(Hominid.MODID, "textures/entity/mellified/mellified_overlay.png");
     public MellifiedRenderer(EntityRendererProvider.Context context) {
         super(context, new MellifiedModel<>(context.bakeLayer(HominidModelLayers.MELLIFIED)), 0.5f);
-        addLayer(new MellifiedHoneyLayer(this));
+        addLayer(new MellifiedHoneyLayer<>(this));
     }
 
     @Override

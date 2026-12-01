@@ -17,6 +17,9 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.client.gui.ConfigurationScreen;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.slf4j.Logger;
 
@@ -47,6 +50,12 @@ public class Hominid {
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+
+        if(FMLEnvironment.dist.isClient()) {
+            // If we're on the Client, we register the NeoForge in-game configuration screen
+            modContainer.registerExtensionPoint(IConfigScreenFactory.class,
+                    (mc, parent) -> new ConfigurationScreen(modContainer, parent));
+        }
     }
 
     public static ResourceLocation id(String path) {
