@@ -71,5 +71,15 @@
 
   "sounds.hominid.juggernaut_idle": "Juggernaut Groans",
   "sounds.hominid.juggernaut_hurt": "Juggernaut Hurts",
-  "sounds.hominid.juggernaut_death": "Juggernaut Dies"
+  "sounds.hominid.juggernaut_death": "Juggernaut Dies",
+
+  "hominid.configuration.enabled": "Enabled",
+  "hominid.configuration.summons": "Summons",
+  "hominid.configuration.Bellman": "Bellman",
+  "hominid.configuration.Famished": "Famished",
+  "hominid.configuration.Vampire": "Vampire",
+  "hominid.configuration.Fossilized": "Fossilized",
+  "hominid.configuration.Incendiary": "Incendiary",
+  "hominid.configuration.Juggernaut": "Juggernaut",
+  "hominid.configuration.Mellified": "Mellified"
 }
