@@ -15,7 +15,7 @@ public class Config {
 
     // todo [generated, unverified] the supplier defines a new value every time it is called, so getBellmanSummons() reads a value no spec knows about. define it once and keep the ConfigValue
     private static final Supplier<ModConfigSpec.ConfigValue<List<? extends String>>> BELLMAN_SUMMONS = () -> BUILDER
-            .comment("Entities that bellmen can summon.")
+            .comment("Entities that Bellmen can summon.")
             .defineListAllowEmpty("summons", Bellman.SUPPORTED_SUMMONS, Config::validateSummon);
 
     // Should spawn?
