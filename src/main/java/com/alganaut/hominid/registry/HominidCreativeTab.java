@@ -28,11 +28,6 @@ public class HominidCreativeTab {
                     Items.MUSIC_DISC_PRECIPICE,
                     HominidItems.MUSIC_DISC_HEMATOMA
             );
-            builder.put(
-                    Items.FLINT_AND_STEEL,
-                    HominidItems.GASOLINE_TANK
-            );
-            builder.build(event);
         }
 
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {

@@ -15,7 +15,6 @@ public class HominidItemModelProvider extends ItemModelProvider {
     protected void registerModels() {
         basicItem(HominidItems.MUSIC_DISC_HEMATOMA.get());
         basicItem(HominidItems.REMAINS_SMITHING_TEMPLATE.get());
-        basicItem(HominidItems.GASOLINE_TANK.get());
         basicItem(HominidItems.FAMISHED_STOMACH.get());
     }
 }

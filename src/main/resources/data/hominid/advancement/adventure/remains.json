@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:adventure/trim_with_any_armor_pattern",
   "criteria": {
-    "hematoma": {
+    "remains": {
       "conditions": {
         "items": [
           {
@@ -14,7 +14,7 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.adventure.fossilized.description"
+      "translate": "advancements.adventure.remains.description"
     },
     "frame": "goal",
     "icon": {
@@ -22,12 +22,12 @@
       "id": "hominid:remains_armor_trim_smithing_template"
     },
     "title": {
-      "translate": "advancements.adventure.fossilized.title"
+      "translate": "advancements.adventure.remains.title"
     }
   },
   "requirements": [
     [
-      "hematoma"
+      "remains"
     ]
   ],
   "sends_telemetry_event": true

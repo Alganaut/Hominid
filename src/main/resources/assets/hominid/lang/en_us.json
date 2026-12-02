@@ -13,7 +13,6 @@
   "item.hominid.remains_armor_trim_smithing_template": "Crude Smithing Template",
   "trim_pattern.hominid.remains": "Remains Armor Trim",
 
-  "item.hominid.gasoline_tank": "Gasoline Tank",
   "item.hominid.famished_stomach": "Famished Stomach",
 
   "block.hominid.fossilized_stone": "Fossilized Stone",
@@ -49,9 +48,9 @@
   "effect.hominid.endurance": "Endurance",
 
   "advancements.adventure.hematoma.title": "Dracula Flow",
-  "advancements.adventure.hematoma.description": "Get a Vampire to kill a Creeper for a special reward",
-  "advancements.adventure.fossilized.title": "Return the Slab",
-  "advancements.adventure.fossilized.description": "Brush a Fossilized Skeleton to take a piece of its body",
+  "advancements.adventure.hematoma.description": "Get a Vampire to kill a Creeper",
+  "advancements.adventure.remains.title": "Repurposed Remains",
+  "advancements.adventure.remains.description": "Brush a Fossilized Skeleton",
 
   "painting.hominid.orbit.title": "Orbit",
   "painting.hominid.orbit.author": "FishStacks",
