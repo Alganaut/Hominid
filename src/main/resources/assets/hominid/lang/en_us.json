@@ -71,6 +71,7 @@
   "sounds.hominid.juggernaut_idle": "Juggernaut Groans",
   "sounds.hominid.juggernaut_hurt": "Juggernaut Hurts",
   "sounds.hominid.juggernaut_death": "Juggernaut Dies",
+  "sounds.hominid.juggernaut_deflect": "Juggernaut Deflects Projectile",
 
   "hominid.configuration.enabled": "Enabled",
   "hominid.configuration.summons": "Summons",

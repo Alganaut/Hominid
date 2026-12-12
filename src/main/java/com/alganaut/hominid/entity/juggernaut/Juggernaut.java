@@ -4,9 +4,7 @@ import com.alganaut.hominid.entity.animation.IdleAnimationController;
 import com.alganaut.hominid.entity.goal.AttackTurtleEggGoal;
 import com.alganaut.hominid.registry.HominidEntityCreator;
 import com.alganaut.hominid.registry.HominidSounds;
-import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.AnimationState;
@@ -22,7 +20,6 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
 
 public class Juggernaut extends Monster {
     public static final MobCategory CATEGORY = MobCategory.MONSTER;
@@ -97,7 +94,7 @@ public class Juggernaut extends Monster {
     @Override
     public boolean hurt(DamageSource source, float amount) {
         if (source.is(DamageTypes.ARROW) || source.is(DamageTypes.MOB_PROJECTILE)) {
-            // todo [generated, unverified] juggernaut_deflect.ogg ships but isn't in sounds.json or HominidSounds. play it here
+            playSound(HominidSounds.JUGGERNAUT_DEFLECT.get(), 1.0f, (this.random.nextFloat() - this.random.nextFloat()) * 0.2F + 1.0F);
             return false;
         }
         return super.hurt(source, amount);

@@ -2,16 +2,11 @@ package com.alganaut.hominid.registry;
 
 import com.alganaut.hominid.Hominid;
 import com.tterrag.registrate.util.entry.RegistryEntry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.JukeboxSong;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredRegister;
-
-import java.util.function.Supplier;
 
 public class HominidSounds {
 
@@ -23,6 +18,7 @@ public class HominidSounds {
     public static final RegistryEntry<SoundEvent,?> JUGGERNAUT_IDLE = registerSound("juggernaut_idle");
     public static final RegistryEntry<SoundEvent,?> JUGGERNAUT_HURT = registerSound("juggernaut_hurt");
     public static final RegistryEntry<SoundEvent,?> JUGGERNAUT_DEATH = registerSound("juggernaut_death");
+    public static final RegistryEntry<SoundEvent,?> JUGGERNAUT_DEFLECT = registerSound("juggernaut_deflect");
 
     public static final ResourceKey<JukeboxSong> HEMATOMA_KEY =  ResourceKey.create(Registries.JUKEBOX_SONG, ResourceLocation.fromNamespaceAndPath(Hominid.MODID, "hematoma"));
 
