@@ -1,7 +1,5 @@
 # Hominid
 
-***Hominid** - noun - A primate of a family that includes humans.*
-
 <img src="https://cdn.modrinth.com/data/4whAQxB5/images/fcf7cfa9d41a93a76065ba08c7e6d026dea81eae.png" alt="Hominid Title Image" width="70%"/>
 
 ---
@@ -14,14 +12,8 @@
 
 Hominid is a mod featuring the long gone humans of the Minecraft world.
 
-These new monsters bring some variation to combat and can make certain biomes more challenging, 
-as generic mobs are replaced with variants that better fit their environment. 
-Hominid's mobs vary in rarity and behaviour, which means they can each provide different threats and encounters.
+This mod aims to broaden and improve upon Minecraft's roster of Zombies and Skeletons, while allowing each mob to feel unique and interesting. Most mobs are designed with specific environments in mind, though a select few zombies are made to spawn alongside the classic vanilla Zombie regardless of biome or structure.
 
-### Developers
+A plethora of useful new features can be accessed by interacting with Hominid's mobs, such as foods, blocks, tools, crafting items and collectibles. Additionally, an optional resource pack is included with the mod that retextures both vanilla and modded mobs and items to match the style of the mod.
 
- - Alganaut - Art and Programming
-
-- Fishstacks - Art
-
-- Drodi - Animation
+Hominid is being developed on NeoForge for 1.21.1, no ports or backports are planned.
