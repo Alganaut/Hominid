@@ -1,12 +1,10 @@
 package com.alganaut.hominid;
 
-import com.alganaut.hominid.registry.HominidEntityCreator;
-import com.alganaut.hominid.registry.HominidBlocks;
-import com.alganaut.hominid.registry.HominidEffects;
+import com.alganaut.hominid.network.serverbound.ServerCapePacket;
+import com.alganaut.hominid.registry.*;
 import com.alganaut.hominid.registry.event.HominidClientEvents;
 import com.alganaut.hominid.registry.item.HominidItems;
 import com.alganaut.hominid.registry.misc.HominidCreativeModeTab;
-import com.alganaut.hominid.registry.HominidSounds;
 import com.mojang.logging.LogUtils;
 import com.tterrag.registrate.Registrate;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
@@ -18,12 +16,14 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import org.slf4j.Logger;
-
-import java.util.List;
 
 @Mod(Hominid.MODID)
 public class Hominid {
@@ -39,7 +39,6 @@ public class Hominid {
     public Hominid(IEventBus modEventBus, ModContainer modContainer) {
         LOGGER.info("Elk_Hastiness");
 
-
         HominidBlocks.register();
         HominidItems.register(modEventBus);
         HominidEffects.register();
@@ -47,6 +46,11 @@ public class Hominid {
         HominidEntityCreator.register();
         HominidClientEvents.register();
         HominidCreativeModeTab.register(modEventBus);
+        HominidAttachmentAttachmentTypes.register(modEventBus);
+
+        modEventBus.addListener(this::registerPackets);
+
+        NeoForge.EVENT_BUS.addListener(Hominid::onClientJoin);
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
@@ -60,5 +64,18 @@ public class Hominid {
 
     public static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath(MODID, path);
+    }
+
+    public void registerPackets(RegisterPayloadHandlersEvent event) {
+        PayloadRegistrar registrar = event.registrar("1.0.0").optional();
+
+        registrar.playToServer(ServerCapePacket.TYPE, ServerCapePacket.STREAM_CODEC, ServerCapePacket::execute);
+    }
+
+    //We always want to sync the clients cape configuration to the server
+    public static void onClientJoin(ClientPlayerNetworkEvent.LoggingIn event) {
+        // todo allow the client to disable contributor cape
+        boolean capeConfig = true; // Your config here
+        PacketDistributor.sendToServer(new ServerCapePacket(capeConfig));
     }
 }
