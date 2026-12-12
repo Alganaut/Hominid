@@ -1,7 +1,7 @@
 package com.alganaut.hominid.network.serverbound;
 
 import com.alganaut.hominid.Hominid;
-import com.alganaut.hominid.registry.HominidAttachmentAttachmentTypes;
+import com.alganaut.hominid.registry.HominidAttachmentTypes;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -29,7 +29,7 @@ public record ServerCapePacket(boolean shouldHaveCape) implements CustomPacketPa
 
         //todo check if player is eligible for cape
         if (playerEntity.getServer() != null /*&& check if player is eligible for cape here!*/) {
-            playerEntity.setData(HominidAttachmentAttachmentTypes.HAS_CONTRIBUTOR_CAPE, payload.shouldHaveCape);
+            playerEntity.setData(HominidAttachmentTypes.HAS_CONTRIBUTOR_CAPE, payload.shouldHaveCape);
         }
     }
 }

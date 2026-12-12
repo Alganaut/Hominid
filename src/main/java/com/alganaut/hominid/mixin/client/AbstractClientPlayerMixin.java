@@ -1,7 +1,7 @@
 package com.alganaut.hominid.mixin.client;
 
 import com.alganaut.hominid.Hominid;
-import com.alganaut.hominid.registry.HominidAttachmentAttachmentTypes;
+import com.alganaut.hominid.registry.HominidAttachmentTypes;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.mojang.authlib.GameProfile;
@@ -31,7 +31,7 @@ public abstract class AbstractClientPlayerMixin extends Player {
         PlayerSkin skin = original.call();
 
         // Override the cape texture
-        if (this.hasData(HominidAttachmentAttachmentTypes.HAS_CONTRIBUTOR_CAPE) && this.getData(HominidAttachmentAttachmentTypes.HAS_CONTRIBUTOR_CAPE)) {
+        if (this.hasData(HominidAttachmentTypes.HAS_CONTRIBUTOR_CAPE) && this.getData(HominidAttachmentTypes.HAS_CONTRIBUTOR_CAPE)) {
             return new PlayerSkin(skin.texture(), skin.textureUrl(), CONTRIBUTOR_CAPE_LOCATION, skin.elytraTexture(), skin.model(), skin.secure());
         }
         return skin;

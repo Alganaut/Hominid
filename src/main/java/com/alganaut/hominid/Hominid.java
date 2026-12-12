@@ -46,7 +46,7 @@ public class Hominid {
         HominidEntityCreator.register();
         HominidClientEvents.register();
         HominidCreativeModeTab.register(modEventBus);
-        HominidAttachmentAttachmentTypes.register(modEventBus);
+        HominidAttachmentTypes.register(modEventBus);
 
         modEventBus.addListener(this::registerPackets);
 
