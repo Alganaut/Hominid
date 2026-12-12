@@ -12,7 +12,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 public class HominidAttachmentAttachmentTypes {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, Hominid.MODID);
 
-    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Boolean>> HAS_CONTRIBUTOR_CAPE = ATTACHMENT_TYPES.register("has_contributor_cape", () -> AttachmentType.builder(()->true).sync(ByteBufCodecs.BOOL).serialize(Codec.BOOL).copyOnDeath().build());
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Boolean>> HAS_CONTRIBUTOR_CAPE = ATTACHMENT_TYPES.register("has_contributor_cape", () -> AttachmentType.builder(()->false).sync(ByteBufCodecs.BOOL).serialize(Codec.BOOL).copyOnDeath().build());
 
     public static void register(IEventBus eventBus) {
         ATTACHMENT_TYPES.register(eventBus);
