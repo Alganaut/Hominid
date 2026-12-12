@@ -15,7 +15,9 @@ import java.util.UUID;
 
 public record ServerCapePacket(boolean shouldHaveCape) implements CustomPacketPayload {
     public final static UUID[] CONTRIBUTORS = new UUID[]{
-            UUID.fromString("ee94b4c9-2220-44d6-9384-92886a88003b") //tunefulturnip
+            UUID.fromString("ee94b4c9-2220-44d6-9384-92886a88003b"), //tunefulturnip
+            UUID.fromString("03ee2ab2-7ef5-4234-9747-1856742dae3a"), //Alganaut
+            UUID.fromString("c0678788-c88a-43b5-93d2-985dfaf45da3") //FishStacks
     };
     public static final Type<ServerCapePacket> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Hominid.MODID, "client_cape_configuration"));
 
