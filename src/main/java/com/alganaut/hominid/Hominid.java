@@ -11,6 +11,8 @@ import com.tterrag.registrate.util.nullness.NonNullSupplier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.ModContainer;
@@ -56,9 +58,7 @@ public class Hominid {
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
 
         if(FMLEnvironment.dist.isClient()) {
-            // If we're on the Client, we register the NeoForge in-game configuration screen
-            modContainer.registerExtensionPoint(IConfigScreenFactory.class,
-                    (mc, parent) -> new ConfigurationScreen(modContainer, parent));
+            registerMenus(modContainer);
         }
     }
 
@@ -77,5 +77,12 @@ public class Hominid {
         // todo allow the client to disable contributor cape
         boolean capeConfig = true; // Your config here
         PacketDistributor.sendToServer(new ServerCapePacket(capeConfig));
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    private static void registerMenus(ModContainer modContainer) {
+        // If we're on the Client, we register the NeoForge in-game configuration screen
+        modContainer.registerExtensionPoint(IConfigScreenFactory.class,
+                (mc, parent) -> new ConfigurationScreen(modContainer, parent));
     }
 }
