@@ -10,7 +10,13 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
+import java.util.Arrays;
+import java.util.UUID;
+
 public record ServerCapePacket(boolean shouldHaveCape) implements CustomPacketPayload {
+    public final static UUID[] CONTRIBUTORS = new UUID[]{
+            UUID.fromString("ee94b4c9-2220-44d6-9384-92886a88003b") //tunefulturnip
+    };
     public static final Type<ServerCapePacket> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Hominid.MODID, "client_cape_configuration"));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, ServerCapePacket> STREAM_CODEC = StreamCodec.composite(
@@ -26,10 +32,11 @@ public record ServerCapePacket(boolean shouldHaveCape) implements CustomPacketPa
     // This is executed on the server. The player attachment is automatically synced to all clients when setData is called on the server.
     public static void execute(ServerCapePacket payload, IPayloadContext context) {
         Player playerEntity = context.player();
-
-        //todo check if player is eligible for cape
-        if (playerEntity.getServer() != null /*&& check if player is eligible for cape here!*/) {
+        if (playerEntity.getServer() != null && Arrays.asList(CONTRIBUTORS).contains(playerEntity.getUUID())) {
             playerEntity.setData(HominidAttachmentTypes.HAS_CONTRIBUTOR_CAPE, payload.shouldHaveCape);
+        }
+        else {
+            playerEntity.setData(HominidAttachmentTypes.HAS_CONTRIBUTOR_CAPE, false);
         }
     }
 }
