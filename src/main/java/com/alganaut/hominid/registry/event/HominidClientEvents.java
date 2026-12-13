@@ -30,44 +30,12 @@ public class HominidClientEvents {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, HominidClientEvents::onLivingDrops);
     }
 
-    private static final SimpleWeightedRandomList<String> REPLACEMENTS =
-            SimpleWeightedRandomList.<String>builder()
-                    .add("zombie", 80)
-                    .add("juggernaut", 10)
-                    .add("bellman", 10)
-                    .build();
-
-
     @SubscribeEvent
     public static void onEntityJoinWorld(FinalizeSpawnEvent event) {
         // todo [generated, unverified] AvoidEntityGoal is a movement goal and belongs in goalSelector. FinalizeSpawn also never fires for illagers loaded from disk, so those never get it
         if (event.getEntity() instanceof AbstractIllager illager) {
             illager.targetSelector.addGoal(3, new AvoidEntityGoal<>(illager, Vampire.class, 6.0F, 1.0D, 1.2D));
         }
-        // todo [generated, unverified] also replaces zombies from /summon, spawn eggs and spawners, and ignores Config.BELLMAN and Config.JUGGERNAUT. filter by spawn type
-        if (event.isSpawnCancelled() || event.getEntity().getClass() != Zombie.class) {
-            return;
-        }
-        var level = event.getLevel().getLevel();
-        var random = event.getEntity().getRandom();
-        // No I did not overcomplicate this
-        REPLACEMENTS.getRandomValue(random).ifPresent(choice -> {
-            switch (choice) {
-                // leave the zombie alone
-                case "juggernaut" -> spawn(event, new Juggernaut(level));
-                case "bellman" -> spawn(event, new Bellman(level));
-            }
-        });
-    }
-
-    private static void spawn(FinalizeSpawnEvent event, Mob spawn) {
-        Mob mob = event.getEntity();
-        // todo [generated, unverified] discarding still lets the caller add the zombie, which logs "Tried to add entity minecraft:zombie but it was marked as removed already". use event.setSpawnCancelled(true)
-        event.getEntity().discard();
-
-        spawn.setPos(mob.position().x, mob.position().y, mob.position().z);
-        mob.level().addFreshEntity(spawn);
-
     }
 
     private static void onLivingDrops(LivingDropsEvent event) {
