@@ -20,7 +20,8 @@ public record ServerCapePacket(boolean shouldHaveCape) implements CustomPacketPa
             UUID.fromString("c0678788-c88a-43b5-93d2-985dfaf45da3"), //FishStacks
             UUID.fromString("d44f4c22-d19f-4402-ab94-18798ec4aa44"), //darksonic300
             UUID.fromString("f8efc0cc-3f30-45b1-96c7-cf2880992e8e"), //TheFluffyCart55
-            UUID.fromString("f7ae9188-bbb1-4595-827c-fefd3a12da9a") //Drodi
+            UUID.fromString("f7ae9188-bbb1-4595-827c-fefd3a12da9a"), //Drodi
+            UUID.fromString("2cb92e6d-1927-4ca6-84d4-d46f693a7b39") //Slime
     };
     public static final Type<ServerCapePacket> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Hominid.MODID, "client_cape_configuration"));
 
