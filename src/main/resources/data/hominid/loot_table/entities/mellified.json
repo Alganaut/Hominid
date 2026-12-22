@@ -2,32 +2,8 @@
   "type": "minecraft:entity",
   "pools": [
     {
-      "rolls": 2,
+      "rolls": 1,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:paper",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:enchanted_count_increase",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 5
-              },
-              "enchantment": "minecraft:looting"
-            },
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
         {
           "type": "minecraft:item",
           "name": "minecraft:rotten_flesh",
@@ -37,7 +13,7 @@
               "function": "minecraft:enchanted_count_increase",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 2,
+                "min": 1,
                 "max": 3
               },
               "enchantment": "minecraft:looting"

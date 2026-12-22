@@ -11,6 +11,6 @@
     "type": "hominid:mellified",
     "maxCount": 3,
     "minCount": 1,
-    "weight": 100
+    "weight": 0
   }
 }

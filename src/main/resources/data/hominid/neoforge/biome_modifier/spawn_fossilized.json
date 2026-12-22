@@ -1,13 +1,10 @@
 {
   "type": "neoforge:add_spawns",
-  "biomes": [
-    "minecraft:dripstone_caves",
-    "minecraft:lush_caves"
-  ],
+  "biomes": "minecraft:desert",
   "spawners": {
     "type": "hominid:fossilized",
     "maxCount": 1,
     "minCount": 1,
-    "weight": 25
+    "weight": 0
   }
 }

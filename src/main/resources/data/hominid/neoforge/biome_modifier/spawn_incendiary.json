@@ -10,8 +10,8 @@
   ],
   "spawners": {
     "type": "hominid:incendiary",
-    "maxCount": 3,
+    "maxCount": 2,
     "minCount": 1,
-    "weight": 100
+    "weight": 0
   }
 }
