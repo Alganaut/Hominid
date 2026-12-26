@@ -81,5 +81,7 @@
   "hominid.configuration.Fossilized": "Fossilized",
   "hominid.configuration.Incendiary": "Incendiary",
   "hominid.configuration.Juggernaut": "Juggernaut",
-  "hominid.configuration.Mellified": "Mellified"
+  "hominid.configuration.Mellified": "Mellified",
+
+  "hominid.configuration.contributor_cape": "Contributor Cape"
 }

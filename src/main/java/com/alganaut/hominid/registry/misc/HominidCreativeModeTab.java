@@ -31,7 +31,7 @@ public class HominidCreativeModeTab {
                             //output.accept(HominidItems.INCENDIARY_SPAWN_EGG);
                             //output.accept(HominidItems.FAMISHED_SPAWN_EGG);
                             //output.accept(HominidItems.MELLIFIED_SPAWN_EGG);
-                            //output.accept(HominidItems.VAMPIRE_SPAWN_EGG);
+                            output.accept(HominidItems.VAMPIRE_SPAWN_EGG);
                             output.accept(Items.SKELETON_SPAWN_EGG);
                             output.accept(Items.STRAY_SPAWN_EGG);
                             output.accept(Items.BOGGED_SPAWN_EGG);
@@ -57,7 +57,7 @@ public class HominidCreativeModeTab {
                             //output.accept(HominidBlocks.FOSSILIZED_STONE_BRICK_WALL);
 
                             //output.accept(HominidItems.REMAINS_SMITHING_TEMPLATE);
-                            //output.accept(HominidItems.MUSIC_DISC_HEMATOMA);
+                            output.accept(HominidItems.MUSIC_DISC_HEMATOMA);
 
                             output.accept(Items.ZOMBIE_HEAD);
                             output.accept(Items.SKELETON_SKULL);

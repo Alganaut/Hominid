@@ -23,12 +23,12 @@ public class HominidCreativeTab {
 
         CreativeBuilder builder = new CreativeBuilder();
 
-        //if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
-        //    builder.put(
-        //            Items.MUSIC_DISC_PRECIPICE,
-        //            HominidItems.MUSIC_DISC_HEMATOMA
-        //    );
-        //}
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            builder.put(
+                    Items.MUSIC_DISC_PRECIPICE,
+                    HominidItems.MUSIC_DISC_HEMATOMA
+            );
+        }
 
         //if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
         //    builder.put(
