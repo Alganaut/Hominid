@@ -23,58 +23,58 @@ public class HominidCreativeTab {
 
         CreativeBuilder builder = new CreativeBuilder();
 
-        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
-            builder.put(
-                    Items.MUSIC_DISC_PRECIPICE,
-                    HominidItems.MUSIC_DISC_HEMATOMA
-            );
-        }
+        //if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+        //    builder.put(
+        //            Items.MUSIC_DISC_PRECIPICE,
+        //            HominidItems.MUSIC_DISC_HEMATOMA
+        //    );
+        //}
 
-        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-            builder.put(
-                    Items.BOLT_ARMOR_TRIM_SMITHING_TEMPLATE,
-                    HominidItems.REMAINS_SMITHING_TEMPLATE
-            );
-            builder.build(event);
-        }
+        //if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+        //    builder.put(
+        //            Items.BOLT_ARMOR_TRIM_SMITHING_TEMPLATE,
+        //            HominidItems.REMAINS_SMITHING_TEMPLATE
+        //    );
+        //    builder.build(event);
+        //}
 
-        if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
-            builder.put(
-                    Items.ROTTEN_FLESH,
-                    HominidItems.FAMISHED_STOMACH
-            );
-            builder.build(event);
-        }
+        //if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
+        //    builder.put(
+        //            Items.ROTTEN_FLESH,
+        //            HominidItems.FAMISHED_STOMACH
+        //    );
+        //    builder.build(event);
+        //}
 
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
-            builder.put(
-                    Items.EVOKER_SPAWN_EGG,
-                    HominidItems.FAMISHED_SPAWN_EGG
-            );
-            builder.put(
-                    Items.HUSK_SPAWN_EGG,
-                    HominidItems.INCENDIARY_SPAWN_EGG
-            );
+            //builder.put(
+            //        Items.EVOKER_SPAWN_EGG,
+            //        HominidItems.FAMISHED_SPAWN_EGG
+            //);
+            //builder.put(
+            //        Items.HUSK_SPAWN_EGG,
+            //        HominidItems.INCENDIARY_SPAWN_EGG
+            //);
             builder.put(
                     Items.IRON_GOLEM_SPAWN_EGG,
                     HominidItems.JUGGERNAUT_SPAWN_EGG
             );
-            builder.put(
-                    Items.MAGMA_CUBE_SPAWN_EGG,
-                    HominidItems.MELLIFIED_SPAWN_EGG
-            );
-            builder.put(
-                    HominidItems.FAMISHED_SPAWN_EGG,
-                    HominidItems.FOSSILIZED_SPAWN_EGG
-            );
-            builder.put(
-                    Items.TURTLE_SPAWN_EGG,
-                    HominidItems.VAMPIRE_SPAWN_EGG
-            );
-            builder.put(
-                    Items.BEE_SPAWN_EGG,
-                    HominidItems.BELLMAN_SPAWN_EGG
-            );
+            //builder.put(
+            //        Items.MAGMA_CUBE_SPAWN_EGG,
+            //        HominidItems.MELLIFIED_SPAWN_EGG
+            //);
+            //builder.put(
+            //        HominidItems.FAMISHED_SPAWN_EGG,
+            //        HominidItems.FOSSILIZED_SPAWN_EGG
+            //);
+            //builder.put(
+            //        Items.TURTLE_SPAWN_EGG,
+            //        HominidItems.VAMPIRE_SPAWN_EGG
+            //);
+            //builder.put(
+            //        Items.BEE_SPAWN_EGG,
+            //        HominidItems.BELLMAN_SPAWN_EGG
+            //);
             builder.build(event);
         }
 
