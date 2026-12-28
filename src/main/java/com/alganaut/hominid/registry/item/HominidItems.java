@@ -29,6 +29,8 @@ public class HominidItems {
 
     public static final DeferredItem<Item> FAMISHED_STOMACH = ITEMS.register("famished_stomach",
             () -> new Item(new Item.Properties().food(HominidFoodItems.FAMISHED_STOMACH)));
+    public static final DeferredItem<Item> VAMPIRE_HEART = ITEMS.register("vampire_heart",
+            () -> new Item(new Item.Properties().food(HominidFoodItems.VAMPIRE_HEART)));
 
     public static final DeferredItem<Item> MUSIC_DISC_HEMATOMA = ITEMS.register("music_disc_hematoma",
             () -> new Item(new Item.Properties().rarity(Rarity.RARE).jukeboxPlayable(HominidSounds.HEMATOMA_KEY).stacksTo(1)));

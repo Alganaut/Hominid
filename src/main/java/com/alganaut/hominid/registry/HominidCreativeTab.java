@@ -38,13 +38,17 @@ public class HominidCreativeTab {
         //    builder.build(event);
         //}
 
-        //if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
+        if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
         //    builder.put(
         //            Items.ROTTEN_FLESH,
         //            HominidItems.FAMISHED_STOMACH
         //    );
-        //    builder.build(event);
-        //}
+              builder.put(
+                      Items.ROTTEN_FLESH,
+                      HominidItems.VAMPIRE_HEART
+              );
+            builder.build(event);
+        }
 
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             //builder.put(

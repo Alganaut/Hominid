@@ -39,6 +39,7 @@ public class HominidCreativeModeTab {
 
                             output.accept(Items.ROTTEN_FLESH);
                             //output.accept(HominidItems.FAMISHED_STOMACH);
+                            output.accept(HominidItems.VAMPIRE_HEART);
 
                             //output.accept(HominidBlocks.FOSSILIZED_STONE);
                             //output.accept(HominidBlocks.FOSSILIZED_STONE_SLAB);
