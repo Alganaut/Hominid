@@ -40,11 +40,11 @@ public class HominidCreativeTab {
 
         if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
         //    builder.put(
-        //            Items.ROTTEN_FLESH,
+        //            Items.SPIDER_EYE,
         //            HominidItems.FAMISHED_STOMACH
         //    );
               builder.put(
-                      Items.ROTTEN_FLESH,
+                      Items.SPIDER_EYE,
                       HominidItems.VAMPIRE_HEART
               );
             builder.build(event);
