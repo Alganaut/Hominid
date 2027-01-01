@@ -1,6 +1,6 @@
 {
   "type": "neoforge:add_spawns",
-  "biomes": "minecraft:desert",
+  "biomes": "#hominid:has_overworld_monsters",
   "spawners": {
     "type": "hominid:bellman",
     "maxCount": 1,
