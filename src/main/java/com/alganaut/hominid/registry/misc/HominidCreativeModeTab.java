@@ -20,7 +20,7 @@ public class HominidCreativeModeTab {
     static {
         CREATIVE_MODE_TAB.register("hominid_tab",
                 () -> CreativeModeTab.builder()
-                        .icon(() -> new ItemStack(HominidItems.FAMISHED_STOMACH.get()))
+                        .icon(() -> new ItemStack(HominidItems.VAMPIRE_HEART.get()))
                         .title(Component.translatable("creativetab.hominid.hominid"))
                         .displayItems((params, output) -> {
                             output.accept(Items.ZOMBIE_SPAWN_EGG);
